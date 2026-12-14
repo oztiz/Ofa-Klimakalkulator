@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+const {compare,catalog}=require("./scenarios.js");
+const x={id:"grass-cover",area:100,baselineId:"study baseline",crop:"spring-food-wheat",acknowledged:true};
+assert.equal(compare(x).annualDeltaKgCO2e,-9500);
+assert.equal(compare({...x,id:"straw-return"}).annualDeltaKgCO2e,-5300);
+assert.equal(compare(x).inventoryEligible,false);
+assert.equal(compare(x).combinedEligible,false);
+assert.throws(()=>compare({...x,crop:"barley"}));
+assert.throws(()=>compare({...x,acknowledged:false}));
+assert.throws(()=>compare({...x,baselineId:""}));
+assert.throws(()=>compare({...x,area:-1}));
+assert.throws(()=>compare({...x,id:"tillage"}));
+assert.throws(()=>compare({...x,id:["grass-cover","straw-return"]}));
+assert.equal(catalog.find(m=>m.id==="tillage").netReduction,null);
+console.log("11 scenario checks passed.");
