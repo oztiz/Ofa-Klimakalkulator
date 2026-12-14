@@ -91,6 +91,7 @@ const references=[
     "verification": "Tidligere overvåkingsnotat; primærkilde og lisens må kontrolleres før faktoraktivering"
   }
 ];
+references.push({id:"wheat-measures",date:"2026",description:"Henriksen, Seehusen, Byers og Borg: modellberegnede tiltak i mathvete",url:"https://doi.org/10.21350/g3jw-8d37",status:"scenario",verification:"NIBIOs publikasjonsoversikt og sammendrag kontrollert 2026-12-14; fulltekst ikke tilgjengelig i kontrollen"},{id:"biochar-cover-method",date:"2025",description:"Første metodeutkast for biokull og fangvekster, ikke vedtatt faktor",url:"https://doi.org/10.21350/wx6z-tt38",status:"research",verification:"NIBIOs sammendrag kontrollert 2026-12-14"});
 const units={
 field:{area:"daa"}, crop:{harvest:"kg",moisture:"%",harvestN:"kg N",clover:"%",standAge:"år"},
 fertilizer:{totalN:"kg N",availableN:"kg N",totalP:"kg P",availableP:"kg P",totalK:"kg K",mineralN:"kg N"},
@@ -100,12 +101,12 @@ weather:{rain:"mm",temperature:"°C"}, satellite:{estimatedHarvestN:"kg N"},
 carbon:{carbonStock:"kg C",soilCarbonStock:"kg C",biomassCarbonStock:"kg C",carbonStockChange:"kg C/år",netCO2Removal:"kg CO2/år",primaryCarbonStorage:"kg C/år"},
 emission:{directN2O:"kg N2O",indirectN2O:"kg N2O",methane:"kg CH4",avoidedCO2e:"kg CO2e"},
 energy:{diesel:"L",electricity:"kWh"}, livestock:{product:"kg",emission:"kg CO2e"},
-measure:{coverArea:"daa",biochar:"kg",carbonContent:"%",nitrogenReduction:"kg N"},
+measure:{coverArea:"daa",biochar:"kg",carbonContent:"%",nitrogenReduction:"kg N",treatedArea:"daa",yieldImpact:"kg/daa",dieselDelta:"L",carbonDelta:"kg C/år",directN2ODelta:"kg N2O",indirectN2ODelta:"kg N2O",netEmissionDelta:"kg CO2e/år",effectDuration:"år",hCorg:"mol/mol"},
 reference:{nationalEmissions:"kg CO2e"}
 };
 // Records use stable IDs, explicit scope, provenance, method version and nullable measurements.
 // Carbon changes and temperature can be signed. Unknown is null, never zero.
-const signed=new Set(["carbonStockChange","netCO2Removal","temperature","avoidedCO2e"]);
+const signed=new Set(["carbonStockChange","netCO2Removal","temperature","avoidedCO2e","yieldImpact","dieselDelta","carbonDelta","directN2ODelta","indirectN2ODelta","netEmissionDelta"]);
 function empty(){return {version:1,records:[]};}
 function validate(model,year){
  if(!model||model.version!==1||!Array.isArray(model.records))throw Error("Ukjent forskningsdatamodell.");
