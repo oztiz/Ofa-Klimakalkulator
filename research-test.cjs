@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const {empty,validate}=require("./research-model.js");
+const {calculate}=require("./engine.js");
+const record={id:"f1",kind:"fertilizer",year:2026,scope:"field",fieldId:"s1",source:"synthetic",methodVersion:"test",evidence:"estimated",values:{totalN:100,availableN:50,totalP:0,availableP:null}};
+const m={version:1,records:[record]};
+assert.deepEqual(validate(m,2026),m);
+assert.deepEqual(validate(empty(),2026),empty());
+assert.throws(()=>validate(m,2027));
+assert.throws(()=>validate({...m,records:[record,record]},2026));
+assert.throws(()=>validate({...m,records:[{...record,values:{totalN:100,availableN:101}}]},2026));
+assert.throws(()=>validate({...m,records:[{...record,scope:"national"}]},2026));
+assert.throws(()=>validate({...m,records:[{...record,source:""}]},2026));
+assert.throws(()=>validate({...m,records:[{...record,values:{totalN:-1}}]},2026));
+const d={year:2026,inputYear:{},sources:{},evidence:{}};
+assert.deepEqual(calculate(d),calculate({...d,research:m}));
+console.log("9 research model checks passed.");

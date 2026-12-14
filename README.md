@@ -26,3 +26,9 @@ Kjør node test.cjs. Kontrollerer regning, ukjent/null, negative verdier, årsko
 
 Kode skrevet for dette prosjektet er lisensiert under MIT. Refererte dokumenter og tredjeparts faktordata har sine egne rettigheter; ingen rettigheter til disse overføres. Koden publiseres i oztiz/Ofa-Klimakalkulator. Innspill og feilrapporter er velkomne via GitHub Issues; ikke legg inn private gårdsdata eller bilag i offentlige saker.
 
+
+## Forskningsdatamodell 2026-12
+Versjonert, separat registreringslag for skifter, nitrogen, gjødsel, jord, vær, satellitt, karbon, husdyr, tiltak og nasjonale referanser. Se [METODE.md](METODE.md) og research-model.js for kildegrunnlag, enheter og begrensninger. JSON-feltet lagres og eksporteres sammen med grunnlaget. Ingen forskningsfaktor er aktivert; beregningen er fortsatt 0.01. Kjør også `node research-test.cjs`.
+
+## Forskningsscenario – 14. desember 2026
+Separat illustrasjon av NIBIOs mathveteberegninger (DOI: https://doi.org/10.21350/g3jw-8d37). To tallfestede scenarioer, øvrige tiltak kun registrert kvalitativt. Ingen endring i regnskapsfaktorer eller automatisk anbefaling. Se METODE.md. Kjør også `node scenario-test.cjs`.
