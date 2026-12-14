@@ -17,3 +17,8 @@ $("clear").onclick=()=>{fill({schemaVersion:"0.01",year:2026});$("status").textC
 document.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener("input",()=>{$("result").replaceChildren();$("scenario").textContent="";$("status").textContent="Grunnlaget er endret. Beregn på nytt.";}));
 try{const saved=localStorage.getItem("ofa-klima-0.01");if(saved){fill(JSON.parse(saved));$("storageStatus").textContent="Forrige grunnlag hentet fra denne nettleseren.";}}catch{}
 
+
+// Independent illustrative calculation; never modifies the inventory or saved inputs.
+for(const m of OFAScenarios.catalog){const o=document.createElement("option");o.value=m.id;o.textContent=m.label+(m.netReduction===null?" (tall ikke verifisert)":"");$("studyMeasure").append(o);}
+$("studyRun").onclick=()=>{try{if(!$("studyArea").value.trim())throw Error("Oppgi areal.");const x=OFAScenarios.compare({id:$("studyMeasure").value,area:Number($("studyArea").value),baselineId:$("studyBaseline").value,crop:"spring-food-wheat",acknowledged:$("studyAck").checked});$("studyResult").textContent="Illustrert forskjell: "+fmt(x.annualDeltaKgCO2e)+" kg CO₂e/år. Ikke del av regnskapet.";}catch(e){$("studyResult").textContent=e.message;}};
+for(const id of ["studyMeasure","studyArea","studyBaseline","studyAck"])$(id).addEventListener("input",()=>{$("studyResult").textContent="";});
